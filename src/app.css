@@ -15,11 +15,69 @@
 }
 
 @layer base {
+	html {
+		color-scheme: dark;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		text-rendering: optimizeLegibility;
+	}
+
 	html,
 	body {
 		background-color: var(--color-ink);
 		color: var(--color-cream);
 		font-family: var(--font-family-sans);
+	}
+
+	body {
+		min-height: 100vh;
+	}
+
+	::selection {
+		background: color-mix(in srgb, var(--color-amber) 30%, transparent);
+		color: var(--color-cream);
+	}
+
+	* {
+		scrollbar-width: thin;
+		scrollbar-color: rgba(243, 237, 227, 0.14) transparent;
+	}
+
+	::-webkit-scrollbar {
+		width: 10px;
+		height: 10px;
+	}
+
+	::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	::-webkit-scrollbar-thumb {
+		border: 3px solid transparent;
+		border-radius: 9999px;
+		background: rgba(243, 237, 227, 0.14);
+		background-clip: content-box;
+	}
+
+	::-webkit-scrollbar-thumb:hover {
+		background: rgba(243, 237, 227, 0.22);
+		background-clip: content-box;
+	}
+
+	:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+		outline: 2px solid color-mix(in srgb, var(--color-amber) 65%, transparent);
+		outline-offset: 2px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
 	}
 }
 
