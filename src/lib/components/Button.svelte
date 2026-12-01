@@ -1,21 +1,33 @@
 <script lang="ts">
+	import type { Snippet } from 'svelte';
+
 	interface Props {
 		variant?: 'primary' | 'secondary' | 'amber-outline' | 'add' | 'destructive' | 'icon';
 		href?: string;
+		type?: 'button' | 'submit';
 		disabled?: boolean;
-		onclick?: () => void;
-		children: import('svelte').Snippet;
+		onclick?: (event: MouseEvent) => void;
+		ariaLabel?: string;
+		children: Snippet;
 	}
 
-	let { variant = 'primary', href, disabled, onclick, children }: Props = $props();
+	let {
+		variant = 'primary',
+		href,
+		type = 'button',
+		disabled,
+		onclick,
+		ariaLabel,
+		children
+	}: Props = $props();
 </script>
 
 {#if href}
-	<a href={href} class="btn btn-{variant}">
+	<a {href} class="btn btn-{variant}" aria-label={ariaLabel} data-sveltekit-preload-data="hover">
 		{@render children()}
 	</a>
 {:else}
-	<button type="button" class="btn btn-{variant}" {disabled} {onclick}>
+	<button {type} class="btn btn-{variant}" {disabled} {onclick} aria-label={ariaLabel}>
 		{@render children()}
 	</button>
 {/if}
@@ -24,29 +36,39 @@
 	.btn {
 		display: inline-flex;
 		align-items: center;
+		justify-content: center;
 		gap: 0.5rem;
-		font-family: 'Inter Variable', sans-serif;
+		font-family: var(--font-family-sans);
 		font-size: 0.875rem;
 		font-weight: 500;
 		border-radius: 9999px;
 		padding: 0.625rem 1.25rem;
 		text-decoration: none;
 		cursor: pointer;
-		transition: background 0.2s, border-color 0.2s, color 0.2s;
+		transition:
+			background 0.2s,
+			border-color 0.2s,
+			color 0.2s;
 		border: none;
 		line-height: 1;
+		white-space: nowrap;
 	}
 	.btn:disabled {
 		opacity: 0.4;
 		pointer-events: none;
 	}
 
+	.btn:focus-visible {
+		outline: 2px solid color-mix(in srgb, var(--color-amber) 70%, transparent);
+		outline-offset: 2px;
+	}
+
 	.btn-primary {
-		background: #d9a35b;
-		color: #0e0d16;
+		background: var(--color-amber);
+		color: var(--color-ink);
 	}
 	.btn-primary:hover {
-		background: #e4b473;
+		background: var(--color-amber-hover);
 	}
 
 	.btn-secondary {
@@ -56,32 +78,34 @@
 	}
 	.btn-secondary:hover {
 		background: rgba(243, 237, 227, 0.05);
+		border-color: rgba(243, 237, 227, 0.25);
 	}
 
 	.btn-amber-outline {
 		background: transparent;
-		border: 1px solid rgba(217, 163, 91, 0.3);
-		color: #d9a35b;
+		border: 1px solid color-mix(in srgb, var(--color-amber) 30%, transparent);
+		color: var(--color-amber);
 	}
 	.btn-amber-outline:hover {
-		background: rgba(217, 163, 91, 0.1);
+		background: color-mix(in srgb, var(--color-amber) 10%, transparent);
+		border-color: color-mix(in srgb, var(--color-amber) 50%, transparent);
 	}
 
 	.btn-add {
 		background: transparent;
-		border: 1px dashed rgba(217, 163, 91, 0.4);
-		color: #d9a35b;
+		border: 1px dashed color-mix(in srgb, var(--color-amber) 40%, transparent);
+		color: var(--color-amber);
 	}
 	.btn-add:hover {
-		background: rgba(217, 163, 91, 0.1);
+		background: color-mix(in srgb, var(--color-amber) 10%, transparent);
 	}
 
 	.btn-destructive {
 		background: transparent;
-		color: #c98a86;
+		color: var(--color-rose);
 	}
 	.btn-destructive:hover {
-		background: rgba(201, 138, 134, 0.1);
+		background: color-mix(in srgb, var(--color-rose) 10%, transparent);
 	}
 
 	.btn-icon {
